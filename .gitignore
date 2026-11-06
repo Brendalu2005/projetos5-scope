@@ -12,3 +12,5 @@ camada_preventiva/dados/processado/*
 
 # Cache do Python
 __pycache__/
+
+.vscode/

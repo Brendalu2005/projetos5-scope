@@ -288,6 +288,48 @@ As bases brutas, a base limpa e os vínculos da sprint 3 são preservados. As sa
 das sprints 4 e 5 são substituídas a cada execução. Ambas continuam no escopo de
 regras simples; não há IA generativa, modelos preditivos ou novas funcionalidades de interface.
 
+## Sprint 6 — Trajetória temporal simples
+
+Execute após gerar os pontos na sprint 3:
+
+```bash
+python camada_preventiva/trajetoria.py
+```
+
+O módulo lê `dados/processado/denuncias_pontos.parquet` e
+`dados/processado/pontos_agrupados.parquet`, sem alterar os históricos anteriores.
+São gerados:
+
+- `saidas/trajetoria_mensal_por_ponto.csv`: contagem mensal por `ID_PONTO`, do
+  primeiro mês observado naquele ponto até o último mês da base.
+- `saidas/trajetoria_por_ponto.csv`: totais dos dois períodos comparados,
+  tendência e contexto da janela chuvosa.
+
+Para a tendência, compara-se a soma dos **três últimos meses completos** com a
+soma dos três meses completos imediatamente anteriores. O mês inicial e o mês
+mais recente da base são tratados conservadoramente como potencialmente parciais;
+não entram nessa comparação. `TENDENCIA` pode ser `CRESCENTE`, `ESTAVEL`,
+`DECRESCENTE` ou `HISTORICO_INSUFICIENTE`. A queda fica separada de estabilidade
+para não esconder a direção observada. São necessários seis meses completos de
+histórico desde o primeiro registro do ponto. A série mensal não inventa zeros
+antes do primeiro registro; zeros depois dele significam apenas que não houve
+denúncia naquele mês na base.
+
+Como hipótese inicial configurável em `trajetoria.py`, a janela chuvosa usa os
+meses de março a agosto e considera próxima a partir dos 30 dias anteriores ao
+início. O indicador vale para o contexto temporal do piloto, não varia por ponto
+e não usa previsão meteorológica. Essa janela deve ser validada com a área
+responsável. Por padrão, a referência é a data da execução; para reproduzir uma
+data específica:
+
+```bash
+python camada_preventiva/trajetoria.py --data-referencia 2026-02-01
+```
+
+As tendências descrevem contagens observadas em períodos iguais; não são previsão
+nem evidência de mudança física no local. Como na sprint 3, `ID_PONTO` depende da
+versão da base e não é identificador permanente.
+
 ## Executar os testes
 
 ```bash
