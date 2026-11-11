@@ -330,6 +330,57 @@ As tendências descrevem contagens observadas em períodos iguais; não são pre
 nem evidência de mudança física no local. Como na sprint 3, `ID_PONTO` depende da
 versão da base e não é identificador permanente.
 
+## Sprint 7 — Consolidação e priorização
+
+Execute após gerar as fichas das sprints 4, 5 e 6:
+
+```bash
+python camada_preventiva/exposicao.py
+python camada_preventiva/confianca.py
+python camada_preventiva/trajetoria.py
+python camada_preventiva/priorizacao.py
+```
+
+O integrador exige que as três fichas tenham o mesmo conjunto de `ID_PONTO`; se
+IDs ou contagens divergirem, interrompe a execução em vez de montar uma lista
+inconsistente. Todos os pontos são preservados. A lista é ordenada por score,
+componentes e, em empate, quantidade histórica de denúncias e `ID_PONTO`.
+
+A regra inicial soma pesos fixos até 100 pontos:
+
+| Camada | Componente | Pontos usados | Peso máximo |
+| --- | --- | --- | ---: |
+| Confiança | `CONFIRMADO` = 2; possível silêncio (`A_VERIFICAR`) = 1; demais verificações = 0 | `score / 2 × 40` | 40 |
+| Trajetória | Crescente = 2; estável com ao menos uma ocorrência nas janelas = 1; decrescente, estável com zero/zero ou histórico insuficiente = 0 | `score / 2 × 35` | 35 |
+| Exposição | Elemento cadastrado de drenagem a até 100 m = 1; acima de 100 m ou sem dado = 0 | `score × 25` | 25 |
+
+As faixas são `ALTA` (70–100), `MEDIA` (40–69,9) e `BAIXA` (0–39,9). Elas
+ordenam a triagem, mas não são uma decisão automática de atendimento. `A_VERIFICAR`
+por déficit recebe pontuação parcial para destacar investigação, sem ser tratado
+como confirmação. Centro fora da geometria oficial recebe recomendação
+`REVISAR_TERRITORIO`; outras pendências aparecem em `PENDENCIAS_DADOS`.
+
+A proximidade de drenagem é apenas contexto territorial e não prova risco físico.
+Cobertura de coleta e correspondência textual de roteiros não somam pontos:
+ausência de mapeamento não comprova ausência de serviço e roteiro por nome de
+rua não confirma cobertura. As contagens de confiança são do bairro e estão
+identificadas como `OBSERVADO_AREA`/`ESPERADO_AREA`, não como medidas individuais
+do ponto. A justificativa é montada por template a partir desses componentes.
+
+Saídas em `camada_preventiva/saidas/`:
+
+- `lista_priorizada.csv`: ranking completo com score, faixa, componentes,
+  recomendação, pendências e justificativa textual por ponto.
+- `resumo_priorizacao.csv`: contagem de pontos e score médio por faixa e tipo de
+  recomendação.
+
+A primeira execução com os dados do piloto gerou 891 pontos: 67 na faixa alta,
+760 na média e 64 na baixa. Os períodos da trajetória são março–maio e
+junho–agosto de 2025; a base termina em 10/09/2025. Portanto, o ranking resume
+dados históricos e não representa a situação atual de 2026. Pesos, limites e
+regras são hipóteses operacionais desta versão e devem ser revistos com a equipe
+responsável antes de apoiar decisões reais.
+
 ## Executar os testes
 
 ```bash
