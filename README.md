@@ -381,6 +381,115 @@ dados históricos e não representa a situação atual de 2026. Pesos, limites e
 regras são hipóteses operacionais desta versão e devem ser revistos com a equipe
 responsável antes de apoiar decisões reais.
 
+## Sprint 8 — Protótipo navegável (Orb)
+
+As duas telas do ZIP de referência foram implementadas em
+`frontend/orb-front/`, preservando fonte Inter, ícones e a identidade visual.
+A lista e o mapa agora usam as saídas reais do piloto de **Drenagem/RPA 4**.
+O frontend é HTML/CSS/JavaScript, servido por um módulo Python local, sem
+dependências adicionais e sem etapa de build ou instalação de Node.js.
+
+Com as dependências Python instaladas e as sprints 3 a 7 executadas, inicie na
+raiz do repositório:
+
+```bash
+python -m camada_preventiva.visualizacao
+```
+
+No PowerShell, sem ativar o ambiente virtual:
+
+```powershell
+.\.venv\Scripts\python.exe -m camada_preventiva.visualizacao
+```
+
+Abra **http://127.0.0.1:8000** no navegador. Para usar outra porta:
+
+```bash
+python -m camada_preventiva.visualizacao --port 8001
+```
+
+Encerre com `Ctrl+C` no terminal. O servidor escuta somente em `127.0.0.1`.
+Abrir `index.html` diretamente ou com Live Server não conecta as APIs.
+
+### Preparação dos dados
+
+Depois de executar o notebook até a exportação da sprint 3, gere as três
+camadas e o ranking, nesta ordem:
+
+```bash
+python camada_preventiva/exposicao.py
+python camada_preventiva/confianca.py
+python camada_preventiva/trajetoria.py --data-referencia 2026-11-20
+python camada_preventiva/priorizacao.py
+```
+
+A data de referência controla apenas a leitura do calendário chuvoso; não
+atualiza os registros históricos. Na execução de validação, a base vai de
+02/01/2023 a 10/09/2025 e contém 891 pontos. A referência do calendário aparece
+na ficha, separada do período das denúncias.
+
+### Navegação e leitura
+
+- **Lista de lugares:** filtros de bairro, prioridade e sinal de confiança;
+  ordenação por prioridade, local ou contagem histórica; seleção de um lugar
+  abre sua ficha ao lado (abaixo da lista em telas pequenas).
+- **Ficha:** referência da denúncia inicial do grupo, contagens abertas e
+  finalizadas, datas, exposição, série mensal, tendência, confiança do bairro,
+  encaminhamento sugerido e justificativa com os componentes do score.
+- **Mapa de denúncias:** escolha entre “Denúncias nos locais” e “Mapa de calor”.
+  O primeiro mostra cada coordenada de denúncia, com clique para aproximar o
+  endereço e consultar registro, data, serviço e situação. Denúncias na mesma
+  coordenada aparecem juntas, com seletor de registros no painel. A ficha do
+  grupo territorial continua acessível a partir do registro individual.
+- **Foco territorial:** o seletor inclui os 94 bairros oficiais de Recife.
+  Selecionar um bairro ou clicar em seu contorno enquadra aquela região;
+  “Ver Recife inteiro” retorna à visão geral. Os filtros permanecem ativos ao
+  alternar os modos. Bairros fora do piloto podem ser explorados no mapa de
+  ruas, com mensagem de ausência de dados quando não houver registros.
+- **Mapa de calor:** usa as coordenadas individuais, com peso 1 por denúncia,
+  respeitando bairro, prioridade do grupo e sinal de confiança. A escala é
+  relativa ao zoom, representa concentração de registros e não risco físico.
+- **Possível silêncio:** polígonos de bairros com déficit observado/esperado,
+  inclusive áreas sem pontos. A ficha da área mostra a justificativa e pede
+  verificação; não inventa coordenadas nem atribui prioridade individual.
+  Esses polígonos ficam selecionáveis quando compatíveis com o filtro de bairro
+  e de confiança e quando não há filtro de prioridade de ponto.
+
+O mapa usa Leaflet 1.9.4 e Leaflet.heat 0.2.0, incluídos em
+`frontend/orb-front/vendor/` com as licenças. Não requer Node.js ou build.
+As ruas são fornecidas por tiles do OpenStreetMap e precisam de conexão com
+internet. Sem conexão, os alertas e limites locais continuam disponíveis, com
+aviso na tela. A atribuição do mapa permanece visível.
+
+### Contrato de leitura e limites
+
+`GET /api/pontos` lê `lista_priorizada.csv` e `pontos_agrupados.csv`, valida IDs
+e contagens e preserva a ordem do ranking da sprint 7. Complementa o endereço
+com `156_limpo.parquet` e o gráfico com `trajetoria_mensal_por_ponto.csv`, quando
+disponíveis. Ausências são informadas, sem preencher métricas com dados fictícios.
+`GET /api/territorios` lê `confianca_areas.parquet` e converte os polígonos para
+WGS84. Se os limites faltarem, os pontos continuam navegáveis.
+
+`GET /api/denuncias` lê `denuncias_pontos.parquet` com as coordenadas de cada
+registro (sem substituí-las pelo centro do grupo). Publica apenas os campos
+necessários à ficha; não expõe o histórico bruto inteiro.
+`GET /api/bairros` publica os limites oficiais da cidade em WGS84.
+
+O servidor só publica a pasta do frontend e essas quatro rotas de leitura; não
+publica os arquivos brutos do projeto. As APIs releem as saídas a cada acesso;
+recarregue a página após regenerar o pipeline. Dados ausentes ou incompatíveis
+produzem mensagem orientando a preparação, com opção de tentar novamente.
+
+O filtro de período ilustrativo do ZIP foi substituído pelas datas reais da
+base: o ranking usa todo o histórico, e selecionar 30/90 dias sem recalcular as
+camadas daria uma interpretação incorreta. A confiança segue `CONFIRMADO` ou
+`A_VERIFICAR`, em vez de uma escala fictícia baixa/média/alta. A ficha não
+afirma exposição de escolas/moradias nem retorno após atendimento, pois essas
+métricas não são produzidas pelo pipeline atual.
+
+O protótipo é apenas de visualização: sem login, edição operacional ou
+exportação avançada. Os cálculos das sprints anteriores permanecem no pipeline.
+
 ## Executar os testes
 
 ```bash

@@ -14,3 +14,6 @@ camada_preventiva/dados/processado/*
 __pycache__/
 
 .vscode/
+
+# Capturas e verificações locais da interface
+/tmp/
