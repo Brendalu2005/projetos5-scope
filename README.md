@@ -74,8 +74,7 @@ que contém `dados/`. Consulte todas as opções com `--help`.
 Abra `camada_preventiva/notebooks/camada_preventiva.ipynb` e execute as células
 em ordem. O script prepara apenas os dados brutos: o notebook gera os arquivos
 de `dados/processado/` e `saidas/`. A classificação de situações segue as regras
-da etapa 3 abaixo. As outras pendências da sprint 2 ainda precisam ser
-concluídas antes de considerar a base tratada pronta.
+da etapa 3 abaixo. A execução integral do piloto está registrada na Sprint 9.
 
 ## Recorte piloto (etapa 2)
 
@@ -495,3 +494,25 @@ exportação avançada. Os cálculos das sprints anteriores permanecem no pipeli
 ```bash
 python -m unittest discover -s tests -v
 ```
+
+## Sprint 9 - Testes e validação
+
+Para repetir o notebook (limpeza e agrupamento), as três camadas, a priorização,
+as conferências de conservação, as rotas HTTP locais e os testes:
+
+```bash
+python -m camada_preventiva.validacao --executar-pipeline --data-referencia 2026-11-28
+```
+
+O comando usa os dados brutos locais, sem novo download. Substitui as saídas
+derivadas como as etapas originais, preserva o notebook e verifica SHA-256 de
+todos os arquivos brutos antes/depois. A instalação `%pip` do notebook é
+omitida: instale previamente `requirements.txt`, que agora declara `ipython`.
+A conferência interrompe a execução se houver perdas ou inconsistências.
+Sem `--executar-pipeline`, confere as saídas existentes e executa os testes,
+registrando que o pipeline não foi reexecutado.
+
+Evidências locais: `camada_preventiva/saidas/execucao_validacao.log` e
+`camada_preventiva/saidas/validacao_sprint9.json`. A referência versionada da
+execução de 28/11 está em `docs/evidencias_sprint9.json`; o relatório com os
+pontos em aberto está em `docs/validacao_sprint9.md` e `output/pdf/`.
