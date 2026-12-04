@@ -1,0 +1,265 @@
+Executando célula 3
+Pasta do projeto: /home/avelinoandre/projetos5-scope/camada_preventiva
+['156_2023.csv', '156_2024.csv', '156_2025.csv', 'bairros.geojson', 'drenagem_elementos.geojson', 'drenagem_rede.geojson', 'manifesto_downloads.json', 'onde_descartar.csv', 'roteiros_coleta.csv', 'setores_coleta.geojson']
+Executando célula 4
+Executando célula 5
+OK   156_2023.csv                          25.4 MB     93,555 linhas  13 colunas
+OK   156_2024.csv                          18.6 MB    108,082 linhas  13 colunas
+OK   156_2025.csv                          14.8 MB     86,966 linhas  13 colunas
+OK   bairros.geojson                        2.2 MB         94 feições  CRS=EPSG:4326
+OK   drenagem_elementos.geojson            62.1 MB     75,911 feições  CRS=EPSG:4326
+OK   drenagem_rede.geojson                 28.1 MB     73,538 feições  CRS=EPSG:4326
+??   manifesto_downloads.json               0.0 MB  extensão não reconhecida
+OK   onde_descartar.csv                     0.0 MB         79 linhas  13 colunas
+OK   roteiros_coleta.csv                    0.4 MB      5,046 linhas  6 colunas
+OK   setores_coleta.geojson                 3.2 MB        922 feições  CRS=EPSG:4326
+Executando célula 7
+2023 (93555, 14)
+2024 (108082, 14)
+2025 (86966, 14)
+[0 juntar 2023-2025] 288,603 -> 288,603 (perdeu 0) 
+['GRUPOSERVICO_CODIGO', 'GRUPOSERVICO_DESCRICAO', 'SERVICO_CODIGO', 'SERVICO_DESCRICAO', 'LOGRADOURO', 'NUMERO', 'BAIRRO', 'RPA', 'DATA_DEMANDA', 'SITUACAO', 'DATA_ULT_SITUACAO', 'LATITUDE', 'LONGITUDE', 'ANO_ARQUIVO']
+                  grupo      n
+0    ILUMINACAO PUBLICA  80778
+1        LIMPEZA URBANA  51858
+2              DRENAGEM  35979
+3       ILUMINAO PBLICA  35178
+4           ARBORIZACAO  20883
+5             ARBORIZAO  12076
+6          PAVIMENTACAO   8814
+7            PAVIMENTAO   5666
+8             ESCADARIA   5306
+9             DENUNCIAS   5231
+10        MANUT. URBANA   3594
+11        MACRODRENAGEM   2755
+12        COLETA URBANA   2668
+13             PROJETOS   2598
+14               PRACAS   2369
+15                POSTE   2047
+16  FISCALIZACAO URBANA   1876
+17            LUMINRIAS   1386
+18                PRAAS   1315
+19    FISCALIZAO URBANA   1046
+Executando célula 8
+[1 filtrar categoria] 288,603 -> 35,979 (perdeu 252,624) grupos=['DRENAGEM']
+[1b recorte RPA 4] 35,979 -> 6,607 (perdeu 29,372) 
+[2 duplicatas exatas] 6,607 -> 6,607 (perdeu 0) 
+Executando célula 9
+[3 datas inválidas ou fora do ano] 6,607 -> 5,821 (perdeu 786) 
+Executando célula 10
+       situacao     n    tipo
+0    CADASTRADA  5089  ABERTA
+1      ATENDIDA   708   FINAL
+2    PREPARACAO    15  ABERTA
+3      EXECUCAO     7  ABERTA
+4  FISCALIZACAO     2  ABERTA
+[4 classificar SITUACAO] 5,821 -> 5,821 (perdeu 0) 0 linhas sem classificação válida (FINAL/ABERTA)
+Todas as situações estão classificadas.
+Executando célula 11
+[5 validar coordenadas (limite do Recife)] 3,466 -> 3,448 (perdeu 18) fora do limite: linhas mantidas, marcadas COORD_VALIDA=False
+[6 coordenadas faltantes] 5,821 -> 3,466 (perdeu 2,355) sem coordenada: mantidas para contagens por bairro, excluídas da análise por ponto
+Com coordenada válida: 59.2% das linhas
+Executando célula 12
+[7 padronizar texto] 5,821 -> 5,821 (perdeu 0) BAIRRO, LOGRADOURO e NUMERO
+Executando célula 14
+[8 projetar para EPSG:31985] 5,821 -> 5,821 (perdeu 0) denúncias, 75,911 elementos, 73,538 trechos, 922 setores, 94 bairros
+Colunas dos setores: ['OBJECTID', 'FID', 'SETOR_REGU', 'FREQ_REGUL', 'TURNO_REGU', 'SETOR_SELE', 'FREQ_SELET', 'TURNO_SELE', 'SHAPE__AREA', 'SHAPE__LENGTH', 'geometry']
+Colunas dos elementos: ['OBJECTID', 'NUM', 'X', 'Y', 'Z', 'TIPO', 'CODIGO', 'COD_MICROBACIA', 'COTA_MONTANTE_01', 'COTA_MONTANTE_02', 'COTA_MONTANTE_03', 'COTA_JUSANTE', 'COTA_FUNDO', 'QTD_CONEXOES', 'LOGRADOURO_OFICIAL', 'TIPO_PAVIMENTACAO', 'TIPO_TAMPA', 'ESTADO_CONSERVACAO_TAMPA', 'TIPO_CALCADA', 'TIPO_MEIO_FIO', 'NO_DESENHO_ESQ', 'DATA_LEVANTAMENTO', 'CRPAAACODI', 'VLHFUNDO', 'VLTBMONT1', 'VLTBMONT2', 'VLTBMONT3', 'VLTBJUSAN1', 'VLTBJUSAN2', 'CREATED_USER', 'CREATED_DATE', 'LAST_EDITED_USER', 'LAST_EDITED_DATE', 'geometry']
+Colunas da rede: ['OBJECTID', 'REDE_TIPO', 'COMPRIMENTO_K2', 'SHAPE__LENGTH', 'CREATED_USER', 'CREATED_DATE', 'LAST_EDITED_USER', 'LAST_EDITED_DATE', 'geometry']
+Executando célula 15
+[9 corrigir e reunir setores de coleta] 2,464 -> 563 (perdeu 1,901) partes pequenas mantidas; geometria válida
+Executando célula 16
+  TIPO      n significado conta_exposicao
+0   CG  44033                            
+1   PV  16271                            
+2   BL  15607                            
+PAUSA MANUAL: com a equipe da EMLURB ou a documentação, preencha "significado" e "conta_exposicao" (SIM ou NAO) em /home/avelinoandre/projetos5-scope/camada_preventiva/saidas/tipos_drenagem.csv. Só contam os elementos que recebem água da rua. Depois rode a próxima célula.
+Executando célula 17
+AVISO: "conta_exposicao" ainda está vazia. Nenhum filtro foi aplicado.
+[10 decodificar drenagem (TIPO)] 75,911 -> 75,911 (perdeu 0) pendente: preencher tipos_drenagem.csv
+Executando célula 18
+Colunas: ['TIPORESIDUO', 'NOME', 'BAIRRO', 'LOCALIZACAO', 'ENDERECO', 'COMPLEMENTO', 'OBSERVACAO', 'LATITUDE', 'LONGITUDE', 'RESIDUO_CONSTRUCAO_CIVIL', 'RESIDUO_SOLIDO_ORGANICO', 'RESIDUO_VOLUMOSO', 'RESIDUO_RECICLAVEL']
+TIPORESIDUO
+Materiais Recicláveis                                                       71
+Materiais Recicláveis, Resíduos da Construção, Móveis e Eletrodomésticos     8
+Name: count, dtype: int64
+[11 filtrar descarte (volumosos e entulho)] 79 -> 0 (perdeu 79) 
+AVISO: nenhum ponto aceitou volumosos/entulho. Confira os valores de tipo de resíduo acima.
+Executando célula 19
+2023: arquivo ausente, pulando
+2024: arquivo ausente, pulando
+2025: arquivo ausente, pulando
+Sem arquivos da Defesa Civil: etapa pulada (não bloqueia as demais).
+Executando célula 21
+Volume total: 5,821 | com coordenada válida: 59.2%
+
+Volume por ano:
+ ANO_ARQUIVO
+2023    2657
+2024    1936
+2025    1228
+dtype: int64
+
+Top 10 bairros:
+ BAIRRO
+CORDEIRO           1374
+IPUTINGA            899
+VARZEA              879
+TORROES             791
+MADALENA            573
+TORRE               363
+PRADO               290
+ENGENHO DO MEIO     190
+ZUMBI               188
+CAXANGA             153
+Name: count, dtype: int64
+notebook:celula-21:24: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+Executando célula 22
+notebook:celula-22:16: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+Executando célula 24
+                                        etapa  ...                                                obs
+0                          0 juntar 2023-2025  ...                                                   
+1                         1 filtrar categoria  ...                                grupos=['DRENAGEM']
+2                            1b recorte RPA 4  ...                                                   
+3                         2 duplicatas exatas  ...                                                   
+4            3 datas inválidas ou fora do ano  ...                                                   
+5                      4 classificar SITUACAO  ...   0 linhas sem classificação válida (FINAL/ABERTA)
+6    5 validar coordenadas (limite do Recife)  ...  fora do limite: linhas mantidas, marcadas COOR...
+7                     6 coordenadas faltantes  ...  sem coordenada: mantidas para contagens por ba...
+8                          7 padronizar texto  ...                        BAIRRO, LOGRADOURO e NUMERO
+9                  8 projetar para EPSG:31985  ...  denúncias, 75,911 elementos, 73,538 trechos, 9...
+10      9 corrigir e reunir setores de coleta  ...         partes pequenas mantidas; geometria válida
+11             10 decodificar drenagem (TIPO)  ...             pendente: preencher tipos_drenagem.csv
+12  11 filtrar descarte (volumosos e entulho)  ...                                                   
+
+[13 rows x 5 columns]
+Arquivos em dados/processado: ['156_limpo.parquet', 'confianca_areas.parquet', 'denuncias_pontos.parquet', 'descarte_filtrado.csv', 'drenagem_elementos.parquet', 'drenagem_rede.parquet', 'exposicao_areas.parquet', 'pontos_agrupados.parquet', 'setores_coleta.parquet']
+Arquivos em saidas: ['confianca_por_area.csv', 'confianca_por_ponto.csv', 'denuncias_fora_area.csv', 'diagnostico_confianca.csv', 'diagnostico_datas_excluidas.csv', 'estat_mes_x_ano.csv', 'estat_top_bairros.csv', 'estat_top_servicos.csv', 'estat_volume_mensal.csv', 'execucao_validacao.log', 'exposicao_areas.csv', 'ficha_exposicao_por_ponto.csv', 'grupos_servico.csv', 'lista_priorizada.csv', 'mapa_densidade.png', 'pontos_agrupados.csv', 'pontos_validacao.csv', 'resumo_priorizacao.csv', 'situacoes_unicas.csv', 'tabela_perdas.csv', 'tipos_drenagem.csv', 'trajetoria_mensal_por_ponto.csv', 'trajetoria_por_ponto.csv', 'validacao_final.json', 'validacao_pontos.png', 'validacao_sprint9.json', 'volume_mensal.png']
+Executando célula 26
+Denúncias do piloto: 5,821
+Entram no agrupamento: 3,448
+Sem coordenada válida: 2,373 (mantidas na base original)
+Executando célula 27
+Pontos agrupados: 891 | raio: 80 m
+Executando célula 28
+   ID_PONTO  N_DENUNCIAS  N_ABERTAS  ...  PRIMEIRA_DATA ULTIMA_DATA SITUACAO_PONTO
+0         1           10          9  ...     2023-01-02  2023-12-14         ABERTA
+1         2            2          2  ...     2023-01-02  2023-04-24         ABERTA
+2         3            3          1  ...     2023-01-02  2023-03-27         ABERTA
+3         4            2          1  ...     2023-01-02  2023-07-31         ABERTA
+4         5           23         21  ...     2023-01-02  2024-02-29         ABERTA
+5         6           12          9  ...     2023-01-02  2024-03-21         ABERTA
+6         7           12         12  ...     2023-01-02  2025-03-31         ABERTA
+7         8           10         10  ...     2023-01-02  2025-05-13         ABERTA
+8         9            6          6  ...     2023-01-02  2023-08-01         ABERTA
+9        10            6          6  ...     2023-01-03  2023-08-15         ABERTA
+
+[10 rows x 7 columns]
+Executando célula 29
+Histórico preservado: 3,448 denúncias em 891 pontos.
+Pontos com uma única denúncia: 246
+Arquivos gerados: pontos_agrupados.parquet, denuncias_pontos.parquet e pontos_agrupados.csv
+Executando célula 31
+Ficha gerada: /home/avelinoandre/projetos5-scope/camada_preventiva/saidas/ficha_exposicao_por_ponto.csv (891 pontos)
+Sem setor mapeado: 2
+Roteiro: {'SEM_CORRESPONDENCIA': 457, 'AMBIGUO': 314, 'CANDIDATO_TEXTUAL': 120}
+Exposição por área: 12 bairros oficiais da RPA 4
+Período observado: 2023-01-02 a 2025-09-10 (não é previsão para 2026)
+                                    INDICADOR  QUANTIDADE
+                      Registros na base limpa        5821
+            Registros sem coordenadas válidas        2373
+     Georreferenciados fora da RPA geométrica          94
+              Observados usados na comparação        3354
+Áreas incluídas, inclusive com zero denúncias          12
+Classificações por área: {'CONFIRMADO': 9, 'A_VERIFICAR': 3}
+Pontos preservados: 891; fora da RPA geométrica: 43
+Contagens mensais: 23,284 linhas (891 pontos)
+Tendências: {'ESTAVEL': 716, 'DECRESCENTE': 86, 'CRESCENTE': 56, 'HISTORICO_INSUFICIENTE': 33}
+Janela chuvosa próxima na referência 2026-12-04: False
+Saídas: trajetoria_mensal_por_ponto.csv e trajetoria_por_ponto.csv
+Lista priorizada: 891 pontos
+Faixas: {'MEDIA': 760, 'ALTA': 67, 'BAIXA': 64}
+Recomendações: {'ACOMPANHAR': 574, 'INVESTIGAR_POSSIVEL_SILENCIO': 211, 'AVALIAR_PARA_PRIORIZACAO': 63, 'REVISAR_TERRITORIO': 43}
+Períodos temporais: 2025-03/2025-05 e 2025-06/2025-08
+Pesos: confiança 40%, trajetória 35%, exposição 25%
+Saídas: lista_priorizada.csv e resumo_priorizacao.csv
+test_entrada_invalida_e_bloqueada (test_agrupamento.AgrupamentoTest) ... ok
+test_exportacao_bloqueia_denuncia_fora_do_raio (test_agrupamento.AgrupamentoTest) ... /home/avelinoandre/projetos5-scope/tmp/entrega/venv/lib/python3.10/site-packages/pyproj/transformer.py:817: DeprecationWarning: Conversion of an array with ndim > 0 to a scalar is deprecated, and will error in future. Ensure you extract a single element from your array before performing this operation. (Deprecated NumPy 1.25.)
+  return self._transformer._transform_point(
+ok
+test_grupo_nao_cresce_por_encadeamento (test_agrupamento.AgrupamentoTest) ... ok
+test_historico_considera_atualizacao_e_conta_as_situacoes (test_agrupamento.AgrupamentoTest) ... /home/avelinoandre/projetos5-scope/tmp/entrega/venv/lib/python3.10/site-packages/pyproj/transformer.py:817: DeprecationWarning: Conversion of an array with ndim > 0 to a scalar is deprecated, and will error in future. Ensure you extract a single element from your array before performing this operation. (Deprecated NumPy 1.25.)
+  return self._transformer._transform_point(
+ok
+test_ordem_das_linhas_nao_muda_os_grupos (test_agrupamento.AgrupamentoTest) ... ok
+test_raio_e_unidade_incorretos_sao_bloqueados (test_agrupamento.AgrupamentoTest) ... ok
+test_raio_inclui_limite_e_preserva_isolados (test_agrupamento.AgrupamentoTest) ... ok
+test_sem_coordenada_fica_na_base_e_nao_recebe_ponto (test_agrupamento.AgrupamentoTest) ... /home/avelinoandre/projetos5-scope/tmp/entrega/venv/lib/python3.10/site-packages/pyproj/transformer.py:817: DeprecationWarning: Conversion of an array with ndim > 0 to a scalar is deprecated, and will error in future. Ensure you extract a single element from your array before performing this operation. (Deprecated NumPy 1.25.)
+  return self._transformer._transform_point(
+ok
+test_alteracao_local_e_detectada_sem_sobrescrever (test_baixar_dados.DownloadTest) ... ok
+test_falha_individual_e_registrada_e_nao_impede_arquivo_seguinte (test_baixar_dados.DownloadTest) ... ok
+test_interrupcao_nao_publica_download_parcial (test_baixar_dados.DownloadTest) ... ok
+test_resposta_html_nao_substitui_arquivo_anterior (test_baixar_dados.DownloadTest) ... ok
+test_reutilizacao_confere_hash_e_preserva_origem_sem_acessar_rede (test_baixar_dados.DownloadTest) ... ok
+test_ano_anterior_vai_para_diagnostico_com_valor_original (test_datas.DatasTests) ... ok
+test_data_invalida_tem_motivo_distinto (test_datas.DatasTests) ... ok
+test_nenhuma_exclusao_ainda_produz_csv_com_cabecalho (test_datas.DatasTests) ... ok
+test_area_invalida_e_bloqueada (test_exposicao_confianca.ConfiancaTest) ... ok
+test_area_sem_denuncias_participa_e_recebe_deficit (test_exposicao_confianca.ConfiancaTest) ... ok
+test_dados_insuficientes_nao_confirmam_excesso (test_exposicao_confianca.ConfiancaTest) ... ok
+test_drenagem_indisponivel_nao_confirma (test_exposicao_confianca.ConfiancaTest) ... ok
+test_historico_desatualizado_e_bloqueado (test_exposicao_confianca.ConfiancaTest) ... ok
+test_individuos_de_um_grupo_podem_pertencer_a_bairros_diferentes (test_exposicao_confianca.ConfiancaTest) ... ok
+test_ponto_fora_do_piloto_e_preservado_para_verificacao (test_exposicao_confianca.ConfiancaTest) ... ok
+test_sem_observacao_nao_divide_zero_nem_confirma (test_exposicao_confianca.ConfiancaTest) ... ok
+test_borda_entre_areas_nao_duplica_registro (test_exposicao_confianca.ExposicaoTest) ... ok
+test_drenagem_distancia_em_metros_e_limite_100 (test_exposicao_confianca.ExposicaoTest) ... ok
+test_falta_de_cobertura_nao_significa_falta_de_servico (test_exposicao_confianca.ExposicaoTest) ... ok
+test_reparo_preserva_ilha_pequena (test_exposicao_confianca.ExposicaoTest) ... ok
+test_roteiros_sao_candidatos_e_ambiguidades_ficam_visiveis (test_exposicao_confianca.ExposicaoTest) ... ok
+test_sobreposicao_nao_inventa_setor_unico (test_exposicao_confianca.ExposicaoTest) ... ok
+test_turno_seletivo_e_campos_separados_sao_preservados (test_exposicao_confianca.ExposicaoTest) ... ok
+test_conjunto_de_ids_diferente_bloqueia_integracao (test_priorizacao.PriorizacaoTest) ... ok
+test_contagens_divergentes_bloqueiam_integracao (test_priorizacao.PriorizacaoTest) ... ok
+test_meses_sem_registros_nao_recebem_pontos_de_tendencia (test_priorizacao.PriorizacaoTest) ... ok
+test_pesos_e_ordem_sao_deterministicos (test_priorizacao.PriorizacaoTest) ... ok
+test_possivel_silencio_e_territorio_pendente_nao_sao_confirmados (test_priorizacao.PriorizacaoTest) ... ok
+test_roteiro_textual_nao_afeta_score_e_pendencia_fica_visivel (test_priorizacao.PriorizacaoTest) ... ok
+test_conflito_entre_grafias_invalida_classificacao_anterior (test_situacoes.SituacoesTest) ... ok
+test_decisao_manual_valida_prevalece_sobre_padrao (test_situacoes.SituacoesTest) ... ok
+test_exportacao_e_bloqueada_se_classificacao_for_pulada (test_situacoes.SituacoesTest) ... ok
+test_grafias_duplicadas_no_csv_nao_multiplicam_registros (test_situacoes.SituacoesTest) ... ok
+test_situacoes_novas_ou_ausentes_param_e_bloqueiam_exportacao (test_situacoes.SituacoesTest) ... ok
+test_tipo_invalido_no_csv_nao_e_aceito_como_classificado (test_situacoes.SituacoesTest) ... ok
+test_variacoes_sao_classificadas_sem_alterar_ordem_ou_origem (test_situacoes.SituacoesTest) ... ok
+test_compara_blocos_iguais_e_identifica_quatro_estados (test_trajetoria.TrajetoriaTest) ... ok
+test_ids_e_datas_invalidos_bloqueiam_calculo (test_trajetoria.TrajetoriaTest) ... ok
+test_ids_nullable_do_historico_comparam_com_ids_inteiros_dos_pontos (test_trajetoria.TrajetoriaTest) ... ok
+test_janela_chuvosa_ativa_ou_a_ate_30_dias (test_trajetoria.TrajetoriaTest) ... ok
+test_base_sem_coordenada_permanece_no_diagnostico (test_validacao.ValidacaoTests) ... ok
+test_perda_de_denuncia_no_historico_bloqueia (test_validacao.ValidacaoTests) ... ok
+test_perda_na_serie_mensal_bloqueia (test_validacao.ValidacaoTests) ... ok
+test_score_incompativel_com_componentes_bloqueia (test_validacao.ValidacaoTests) ... ok
+test_ausencias_viram_null_e_serie_indisponivel_nao_vira_zero (test_visualizacao.VisualizacaoTests) ... ok
+test_base_ausente_pede_preparacao_sem_inventar_dados (test_visualizacao.VisualizacaoTests) ... ok
+test_base_vazia_tem_json_valido_sem_datas_inventadas (test_visualizacao.VisualizacaoTests) ... ok
+test_historico_mensal_e_endereco_da_referencia (test_visualizacao.VisualizacaoTests) ... ok
+test_mapa_preserva_coordenada_e_detalhes_de_cada_denuncia (test_visualizacao.VisualizacaoTests) ... ok
+test_mapa_rejeita_duplicacao_de_registro (test_visualizacao.VisualizacaoTests) ... ok
+test_preserva_ranking_e_vincula_centro_pelo_id (test_visualizacao.VisualizacaoTests) ... ok
+test_rejeita_contagem_divergente (test_visualizacao.VisualizacaoTests) ... ok
+test_rejeita_ids_de_versoes_diferentes (test_visualizacao.VisualizacaoTests) ... ok
+test_rejeita_ids_duplicados (test_visualizacao.VisualizacaoTests) ... ok
+
+----------------------------------------------------------------------
+Ran 62 tests in 1.091s
+
+OK
+notebook:celula-31:28: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+     ID_PONTO  N_DENUNCIAS  ...  ULTIMA_SITUACAO SITUACAO_PONTO
+24         25           34  ...       CADASTRADA         ABERTA
+489       490            3  ...       CADASTRADA         ABERTA
+36         37            1  ...         ATENDIDA          FINAL
+
+[3 rows x 7 columns]

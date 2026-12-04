@@ -1,5 +1,9 @@
 # Sprint 9 - Validação do piloto
 
+Este é o registro histórico de 28/11. O aceite visual pendente foi realizado
+no encerramento técnico de 04/12; consulte [a revisão final](entrega_final.md)
+para o estado atual. A evidência original da Sprint 9 foi preservada.
+
 Execução: 28/11/2026. Período planejado da sprint: 20 a 27/11/2026.
 Recorte: Drenagem, RPA 4. Dados históricos: 02/01/2023 a 10/09/2025.
 

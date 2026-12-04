@@ -1,0 +1,57 @@
+{
+  "verificacoes": [
+    "IDs de denúncia únicos na base e no histórico",
+    "Todas as denúncias georreferenciadas preservadas",
+    "Pontos preservados no ranking",
+    "Contagens por ponto conservadas",
+    "Série mensal conserva a contagem de cada ponto",
+    "Todas as denúncias dentro do raio de 80 metros",
+    "Situações classificadas",
+    "Esperados e observados somam o mesmo total",
+    "Scores finitos de 0 a 100 e componentes consistentes",
+    "Ranking ordenado",
+    "Justificativas preenchidas",
+    "Interface preserva a ordem do ranking",
+    "Mapa publica todas as denúncias do histórico"
+  ],
+  "registros_piloto": 5821,
+  "georreferenciados": 3448,
+  "pontos": 891,
+  "areas": 12,
+  "observado_areas": 3354,
+  "sem_coordenada_valida": 2373,
+  "fora_rpa_geometrica": 94,
+  "faixas": {
+    "MEDIA": 760,
+    "ALTA": 67,
+    "BAIXA": 64
+  },
+  "inicio": "2023-01-02 00:00:00",
+  "fim": "2025-09-10 00:00:00",
+  "http": {
+    "/": 200,
+    "/api/pontos": 200,
+    "/api/denuncias": 200,
+    "/api/territorios": 200,
+    "/api/bairros": 200
+  },
+  "data_referencia": "2026-12-04",
+  "pipeline_executado": true,
+  "brutos_sha256": {
+    "drenagem_elementos.geojson": "98c1e465ae5ff4602f399e4ccb3e1d3d2be349f440c5103b2fd3fd84d47f2594",
+    "156_2025.csv": "11ef6498bf5bef2305945caecc01293ec326237a2ac87df88d0d9261d19f3166",
+    "156_2024.csv": "dd2f31e3f53c3aa92b4084db2cca76a1b654a22e4dbdcf7348c3a2b9107af4fe",
+    "setores_coleta.geojson": "72e8eead80f007173b6cb3811813550d16852ff9dac27dcec5cbb6f146c8c2cb",
+    "drenagem_rede.geojson": "a5547e6b7f0002da70b8d8bd82d18e149ccc62bd1407022efe45b5d3cd6e80ed",
+    "roteiros_coleta.csv": "0abc13493fb22d5474e2dc2dcf162aed70d4aad7a38bc205171ed69c892b834a",
+    "manifesto_downloads.json": "1c9e5601ccde169800885cd48885ba53da67d8bd442aa675328584a8303ded22",
+    "156_2023.csv": "24de8e452b11e8d34f838c33012d15bb4ab648ab46f3a193df558429e5eb2152",
+    "onde_descartar.csv": "1b6484a3af7e9d922558551f5880629f43db35885accf617a94fee504cba1bfd",
+    "bairros.geojson": "2099e5d6a7087596f90f47722c7a89930d7631e7b541db41c1baaee1980ef91a"
+  },
+  "testes": "APROVADOS",
+  "status": "APROVADO",
+  "python": "3.10.12",
+  "validacao_com_especialista": "NAO_REALIZADA",
+  "quantidade_testes": 62
+}

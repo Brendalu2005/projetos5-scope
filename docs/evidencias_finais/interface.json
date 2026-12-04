@@ -1,0 +1,24 @@
+{
+  "status": "APROVADO",
+  "navegador": "159.0.8154.6",
+  "larguras_px": [
+    320,
+    390,
+    768,
+    1024,
+    1440
+  ],
+  "erros_javascript": [],
+  "fluxos": [
+    "fontes locais",
+    "891 pontos",
+    "filtros",
+    "ordenacao",
+    "selecao",
+    "ficha pelo mapa",
+    "foco no bairro",
+    "retorno a cidade",
+    "pontos e calor",
+    "sem rolagem horizontal"
+  ]
+}

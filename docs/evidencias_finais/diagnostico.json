@@ -1,0 +1,18 @@
+{
+  "politica_datas": "Demanda no mesmo ano do arquivo; demais registros em diagnóstico",
+  "datas_excluidas": 786,
+  "motivos_datas": {
+    "ANO_DIFERENTE_DO_ARQUIVO": 786
+  },
+  "datas_por_arquivo": {
+    "2024": 661,
+    "2025": 125
+  },
+  "atualizacoes_anteriores_demanda": 0,
+  "denuncias_fora_rpa": 94,
+  "centros_fora_rpa": 43,
+  "distancia_fora_min_m": 0.18237664018526134,
+  "distancia_fora_max_m": 7556.136603022505,
+  "fora_a_mais_de_100m": 84,
+  "decisao_territorio": "Preservar coordenadas, excluir do observado por área e sinalizar revisão"
+}

@@ -17,3 +17,6 @@ __pycache__/
 
 # Capturas e verificações locais da interface
 /tmp/
+
+# Pacote regenerável de entrega (código-fonte e documentação são versionados)
+/output/entrega/

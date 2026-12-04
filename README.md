@@ -1,5 +1,29 @@
 # Camada Preventiva de Priorização Territorial — Conecta Recife
 
+## Entrega técnica Scopo - Sprints 10 e 11
+
+Encerramento técnico preparado em **04/12/2026**, sem o material de apresentação.
+O piloto mantém Drenagem/RPA 4 e dados históricos até setembro de 2025.
+
+- [Guia de instalação, execução e uso](docs/guia_execucao.md)
+- [Documentação técnica, regras e limitações](docs/documentacao_tecnica.md)
+- [Revisão final e checklist da entrega](docs/entrega_final.md)
+- [Evidências finais](docs/evidencias_finais/)
+
+Em Ubuntu/WSL com Python 3.10, `requirements-lock.txt` reproduz as versões
+validadas. Depois do download, execute:
+
+```bash
+python -m camada_preventiva.validacao --executar-pipeline --data-referencia 2026-12-04 --arquivo-evidencia validacao_final.json
+python -m camada_preventiva.diagnostico
+python -m camada_preventiva.visualizacao
+```
+
+O download e os caminhos alternativos estão abaixo. Os diagnósticos de datas
+e território permitem revisar as ressalvas sem deslocar coordenadas ou
+reincluir registros silenciosamente. A interface Scopo mantém os fluxos da
+Sprint 8. A validação de domínio com especialista continua opcional e não realizada.
+
 ## Preparar o ambiente
 
 Na raiz do projeto, com Python 3.10 ou superior:
