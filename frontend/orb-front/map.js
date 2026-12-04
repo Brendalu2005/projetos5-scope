@@ -18,7 +18,8 @@ function initMap(){
  cityLayer=L.layerGroup().addTo(geoMap);alertLayer=L.layerGroup().addTo(geoMap);complaintLayer=L.layerGroup().addTo(geoMap);
  geoMap.createPane('heat');geoMap.getPane('heat').style.zIndex=450;geoMap.getPane('heat').style.pointerEvents='none';
  geoMap.on('popupclose',()=>activeMarker=null);
- new ResizeObserver(()=>geoMap.invalidateSize({pan:false})).observe($('geo-map'));
+ // A tela oculta tem tamanho zero; não redimensionar o canvas do mapa de calor.
+ new ResizeObserver(()=>{if(!$('map-screen').hidden&&$('geo-map').clientWidth&&$('geo-map').clientHeight)geoMap.invalidateSize({pan:false});}).observe($('geo-map'));
 }
 function fitNeighborhood(){
  if(!geoMap)return;

@@ -1,4 +1,4 @@
-"""Sprint 8: servidor local de leitura para o frontend Orb.
+"""Servidor local de leitura para o frontend Scopo.
 
 Execute da raiz: python -m camada_preventiva.visualizacao
 """
@@ -136,7 +136,7 @@ def main():
     parser.add_argument('--port', type=int, default=8000)
     args = parser.parse_args()
     servidor = ThreadingHTTPServer(('127.0.0.1', args.port), partial(Handler, directory=str(FRONTEND)))
-    print(f'Orb disponível em http://127.0.0.1:{args.port}', flush=True)
+    print(f'Scopo disponível em http://127.0.0.1:{args.port}', flush=True)
     try:
         servidor.serve_forever()
     except KeyboardInterrupt:

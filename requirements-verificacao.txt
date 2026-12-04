@@ -1,0 +1,2 @@
+# Verificacao opcional da interface em Chromium; nao e dependencia do prototipo.
+playwright==1.65.3
