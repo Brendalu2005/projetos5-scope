@@ -1,7 +1,26 @@
-# Orb — frontend da sprint 8
+# Scopo — frontend
 
 Telas de lista com ficha e mapa geográfico, adaptadas do ZIP de referência
-(frames 64:85 e 64:217). Mantém a fonte Inter e os ícones originais.
+(frames 64:85 e 64:217), com a identidade Scopo aplicada em 04/12/2026.
+Mantém os fluxos e os ícones originais.
+
+## Identidade visual
+
+- Azul-marinho `#0B1B3F`, creme `#F7F5E9`, vermelho `#D62828` e apoio `#B83A3A`.
+- Space Grotesk nos títulos e indicadores; Inter nos textos e controles.
+- Space Grotesk é distribuída localmente com sua licença OFL em `assets/`;
+  origem: https://github.com/google/fonts/tree/main/ofl/spacegrotesk.
+- Símbolo em SVG reconstruído a partir das referências fornecidas. A composição
+  do logotipo usa Space Grotesk como aproximação; não é o arquivo oficial da
+  marca em Monument Extended, que não foi fornecido nem redistribuído.
+- As cores do mapa e sua legenda usam a mesma paleta: alta em vermelho,
+  média em marinho e baixa em cinza-azulado; possível silêncio mantém contorno
+  tracejado. A escala de calor continua representando concentração de registros.
+
+Validação em Chromium, desktop (1440 px) e mobile (390 px): carregamento dos
+891 pontos, filtros, ordenação, seleção, abertura da ficha pelo mapa, foco no
+bairro, retorno à cidade e troca entre pontos/calor. Sem erros JavaScript ou
+rolagem horizontal nessas larguras; os 59 testes Python passaram.
 
 ## Executar
 
@@ -19,12 +38,12 @@ Consulte a seção Sprint 8 do README da raiz para preparar a base.
 ## Arquivos
 
 - index.html: estrutura das duas telas, filtros e estados de carregamento.
-- style.css: identidade visual do ZIP, layout responsivo e estilos do mapa.
+- style.css: identidade Scopo, layout responsivo e estilos do mapa.
 - script.js: leitura das APIs, filtros compartilhados, seleção, fichas,
   gráfico mensal e integração com o mapa.
 - map.js: ruas, bairros, denúncias individuais, foco local e mapa de calor.
 - vendor/: Leaflet e Leaflet.heat com versões fixas e licenças.
-- assets/: fonte e ícones fornecidos no ZIP.
+- assets/: fontes locais, ícones originais e símbolos Scopo em SVG.
 - ../../camada_preventiva/visualizacao.py: servidor local e adaptação das saídas.
 
 ## Escopo

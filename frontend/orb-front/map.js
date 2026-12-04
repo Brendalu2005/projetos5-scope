@@ -54,16 +54,16 @@ function renderMap(){
  $('map-location').textContent=neighborhood?'Recife / '+neighborhood:'Recife · visão geral';
  $('back-city').disabled=!neighborhood;
  const features=cityTerritories.length?cityTerritories:territories;
- L.geoJSON({type:'FeatureCollection',features},{style:f=>({color:'#536f67',weight:neighborhood&&sameNeighborhood(f.properties.BAIRRO||f.properties.BAIRRO_AREA,neighborhood)?3:1,fillColor:'#8cac9b',fillOpacity:neighborhood&&sameNeighborhood(f.properties.BAIRRO||f.properties.BAIRRO_AREA,neighborhood)?.14:.025}),onEachFeature:(f,layer)=>{const name=f.properties.BAIRRO||f.properties.BAIRRO_AREA;layer.bindTooltip(name,{sticky:true});layer.on('click',()=>setNeighborhood(name));}}).addTo(cityLayer);
+ L.geoJSON({type:'FeatureCollection',features},{style:f=>({color:'#64728f',weight:neighborhood&&sameNeighborhood(f.properties.BAIRRO||f.properties.BAIRRO_AREA,neighborhood)?3:1,fillColor:'#8b95ac',fillOpacity:neighborhood&&sameNeighborhood(f.properties.BAIRRO||f.properties.BAIRRO_AREA,neighborhood)?.14:.025}),onEachFeature:(f,layer)=>{const name=f.properties.BAIRRO||f.properties.BAIRRO_AREA;layer.bindTooltip(name,{sticky:true});layer.on('click',()=>setNeighborhood(name));}}).addTo(cityLayer);
  if(mapMode==='points'){
   for(const feature of territories){const a=feature.properties;if(a.TIPO_SINAL!=='DEFICIT_POSSIVEL_SILENCIO'||(neighborhood&&!sameNeighborhood(neighborhood,a.BAIRRO_AREA))||$('priority-filter').value||$('confidence-filter').value==='CONFIRMADO')continue;
-   L.geoJSON(feature,{style:{color:'#aa8741',weight:1.5,dashArray:'5 4',fillColor:'#e5d9b3',fillOpacity:.22},onEachFeature:(f,layer)=>{layer.bindTooltip(a.BAIRRO_AREA+' · possível silêncio');layer.on('click',()=>{selectedArea=a.ID_AREA;selectedReport=null;renderMapDetail();});}}).addTo(alertLayer);
+   L.geoJSON(feature,{style:{color:'#b83a3a',weight:1.5,dashArray:'5 4',fillColor:'#f1dada',fillOpacity:.22},onEachFeature:(f,layer)=>{layer.bindTooltip(a.BAIRRO_AREA+' · possível silêncio');layer.on('click',()=>{selectedArea=a.ID_AREA;selectedReport=null;renderMapDetail();});}}).addTo(alertLayer);
   }
   const locations=new Map();for(const d of visible){const key=d.LAT.toFixed(7)+','+d.LON.toFixed(7);if(!locations.has(key))locations.set(key,[]);locations.get(key).push(d);}
   const byPoint=new Map(points.map(p=>[p.ID_PONTO,p]));
   for(const group of locations.values()){
    const report=group.find(d=>d.ID_LINHA===selectedReport)||group[0],p=byPoint.get(report.ID_PONTO),active=group.some(d=>d.ID_LINHA===selectedReport);
-   const marker=L.circleMarker([report.LAT,report.LON],{radius:active?10:group.length>1?8:6,color:active?'#12343b':'white',weight:active?3:1.5,fillColor:({ALTA:'#c38b2e',MEDIA:'#315d58',BAIXA:'#8a9f95'}[p?.FAIXA_PRIORIDADE]||'#315d58'),fillOpacity:.9,className:'complaint-marker'}).addTo(complaintLayer);
+   const marker=L.circleMarker([report.LAT,report.LON],{radius:active?10:group.length>1?8:6,color:active?'#0b1b3f':'white',weight:active?3:1.5,fillColor:({ALTA:'#d62828',MEDIA:'#0b1b3f',BAIXA:'#8b95ac'}[p?.FAIXA_PRIORIDADE]||'#0b1b3f'),fillOpacity:.9,className:'complaint-marker'}).addTo(complaintLayer);
    marker.bindTooltip(esc(address(report))+' · '+group.length+' denúncia(s) nesta coordenada');
    marker.on('click',()=>selectReport(report));
    const el=marker.getElement();if(el){el.setAttribute('tabindex','0');el.setAttribute('role','button');el.setAttribute('aria-label',address(report)+', '+group.length+' denúncias, abrir detalhes');el.setAttribute('data-report',String(report.ID_LINHA));el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selectReport(report);}});}
@@ -71,7 +71,7 @@ function renderMap(){
   }
   $('map-legend').innerHTML='<strong>Denúncias nos locais</strong><p><i class="dot high"></i>Alta <i class="dot medium"></i>Média <i class="dot low"></i>Baixa</p><p>Cor = prioridade do grupo territorial</p><p><i class="silent-key"></i>Possível silêncio no bairro · verificar</p><small>Clique no alerta para aproximar e ver os registros.</small>';
  }else{
-  heatLayer=L.heatLayer(visible.map(d=>[d.LAT,d.LON,1]),{pane:'heat',radius:25,blur:18,maxZoom:15,max:4,minOpacity:.25,gradient:{.2:'#3a75bb',.4:'#45b6b0',.6:'#e9da64',.8:'#ed9344',1:'#cb3f38'}}).addTo(geoMap);
+  heatLayer=L.heatLayer(visible.map(d=>[d.LAT,d.LON,1]),{pane:'heat',radius:25,blur:18,maxZoom:15,max:4,minOpacity:.25,gradient:{.2:'#0b1b3f',.4:'#7486a7',.6:'#f7f5e9',.8:'#b83a3a',1:'#d62828'}}).addTo(geoMap);
   $('map-legend').innerHTML='<strong>Concentração de denúncias</strong><div class="heat-scale"></div><p class="heat-labels"><span>Menor</span><span>Maior</span></p><small>Volume relativo ao zoom atual; cada registro tem peso 1.<br>Calor não representa risco ou prioridade.</small>';
  }
  $('map-status').textContent=mapDataError||num(visible.length)+' denúncias georreferenciadas'+(neighborhood?' em '+neighborhood:' no piloto · Drenagem/RPA 4');
