@@ -2,13 +2,14 @@
 from __future__ import annotations
 
 import argparse
-from contextlib import redirect_stdout
+from contextlib import redirect_stdout, redirect_stderr
 from datetime import date
 from functools import partial
 import hashlib
 from http.server import ThreadingHTTPServer
 import json
 import os
+import re
 from pathlib import Path
 import subprocess
 import sys
@@ -120,15 +121,23 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--executar-pipeline', action='store_true')
     parser.add_argument('--data-referencia', type=date.fromisoformat, default=date.today())
+    parser.add_argument('--arquivo-evidencia', default='validacao_sprint9.json',
+                        help='Nome do JSON a salvar em saidas/.')
     args = parser.parse_args()
     os.chdir(ROOT.parent)
     saidas = ROOT / 'saidas'
     saidas.mkdir(exist_ok=True)
+    if Path(args.arquivo_evidencia).name != args.arquivo_evidencia:
+        raise ValueError('Informe apenas o nome do arquivo de evidência, sem diretório.')
+    evidencia = saidas / args.arquivo_evidencia
+    # Uma tentativa interrompida não pode deixar um sucesso anterior como resultado atual.
+    evidencia.write_text(json.dumps({'status': 'EM_EXECUCAO',
+                                    'data_referencia': str(args.data_referencia)}), encoding='utf-8')
     brutos = {p.name: hashlib.sha256(p.read_bytes()).hexdigest()
               for p in (ROOT / 'dados/bruto').iterdir() if p.is_file()}
     with (saidas / 'execucao_validacao.log').open('w', encoding='utf-8') as log:
         if args.executar_pipeline:
-            with redirect_stdout(log):
+            with redirect_stdout(log), redirect_stderr(log):
                 executar_notebook()
             for modulo in ['exposicao', 'confianca', 'trajetoria', 'priorizacao']:
                 comando = [sys.executable, '-m', f'camada_preventiva.{modulo}']
@@ -146,8 +155,11 @@ def main():
             raise ValueError(f'Arquivo bruto alterado durante a validação: {nome}')
     resultado.update(data_referencia=str(args.data_referencia),
                      pipeline_executado=args.executar_pipeline, brutos_sha256=brutos,
-                     testes='APROVADOS', validacao_com_especialista='NAO_REALIZADA')
-    (saidas / 'validacao_sprint9.json').write_text(
+                     testes='APROVADOS', status='APROVADO',
+                     python=sys.version.split()[0], validacao_com_especialista='NAO_REALIZADA')
+    texto_log = (saidas / 'execucao_validacao.log').read_text(encoding='utf-8')
+    resultado['quantidade_testes'] = int(re.search(r'Ran (\d+) tests', texto_log).group(1))
+    evidencia.write_text(
         json.dumps(resultado, ensure_ascii=False, indent=2), encoding='utf-8')
     print(json.dumps(resultado, ensure_ascii=False, indent=2))
 
